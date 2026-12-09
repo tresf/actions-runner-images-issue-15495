@@ -1,7 +1,7 @@
 name: [Ubuntu] Intermittent ivy (maven) failures (Issue actions/runner-images #15495)
 
 on:
-  push:
+  push
 
 jobs:
   resolve:
