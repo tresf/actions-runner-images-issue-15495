@@ -1,7 +1,6 @@
-name: [Ubuntu] Intermittent ivy (maven) failures (Issue actions/runner-images #15495)
+name: [Ubuntu] Intermittent ivy (maven) failures actions/runner-images issue 15495
 
-on:
-  push
+on: push
 
 jobs:
   resolve:
@@ -12,5 +11,4 @@ jobs:
         with:
           java-version: '25'
           distribution: 'liberica'
-
       - run: ant
