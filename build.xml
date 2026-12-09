@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="ivy-maven-repro" default="resolve" xmlns:ivy="antlib:org.apache.ivy.ant">
+    <!-- Warning, some systems such as Homebrew will ship their own ivy version which takes precedence over this -->
+    <taskdef uri="antlib:org.apache.ivy.ant" resource="org/apache/ivy/ant/antlib.xml">
+        <classpath>
+            <fileset dir="ant">
+                <include name="ivy*.jar"/>
+            </fileset>
+        </classpath>
+    </taskdef>
+    
+    <whichresource resource="/org/apache/ivy/Ivy.class" property="ivy.jar.location"/>
+    <echo message="Loaded Ivy from: ${ivy.jar.location}"/>
+    
+    <!-- Call ivy resolve to invoke the maven mirror issues as described in actions/runner-images issue #15495 -->
+    <target name="resolve" description="Resolve and retrieve Ivy dependencies">
+        <!-- Settings cloned from problematic runner, can probably be removed -->
+        <ivy:settings file="ant/ivy-settings.xml"/>
+        <!-- Bare minimum resolve, can probably be reduced to a single package -->
+        <ivy:resolve file="ant/ivy-resolve.xml"/>
+        <ivy:retrieve pattern="lib/[artifact]-[revision](-[classifier]).[ext]" sync="true"/>
+    </target>
+</project>

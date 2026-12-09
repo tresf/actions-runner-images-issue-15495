@@ -1,0 +1,16 @@
+name: [Ubuntu] Intermittent ivy (maven) failures (Issue actions/runner-images #15495)
+
+on:
+  push:
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'liberica'
+
+      - run: ant
